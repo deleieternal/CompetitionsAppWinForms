@@ -22,7 +22,6 @@ namespace CompetitionsAppWinForms
             ShowTeams();
             ShowParticipants();
             ShowReferees();
-            ShowStages();
             ShowMatches();
         }
 
@@ -128,20 +127,6 @@ namespace CompetitionsAppWinForms
             dataGridViewReferees.Columns["Email"].HeaderText = "E-mail";
         }
 
-        private void ShowStages()
-        {
-            string text = textBoxSearchStage.Text.Trim();
-
-            dataGridViewStages.DataSource = _stages
-                .Where(s => (s.Name ?? "").Contains(text, StringComparison.CurrentCultureIgnoreCase))
-                .ToList();
-
-            dataGridViewStages.Columns["Id"].ReadOnly = true;
-            dataGridViewStages.Columns["Id"].HeaderText = "Код";
-            dataGridViewStages.Columns["Name"].HeaderText = "Название этапа";
-            dataGridViewStages.Columns["Stage_order"].HeaderText = "Порядок";
-        }
-
         private void ShowMatches()
         {
             string text = textBoxSearchMatch.Text.Trim();
@@ -183,14 +168,58 @@ namespace CompetitionsAppWinForms
             ShowReferees();
         }
 
-        private void textBoxSearchStage_TextChanged(object sender, EventArgs e)
-        {
-            ShowStages();
-        }
 
         private void textBoxSearchMatch_TextChanged(object sender, EventArgs e)
         {
             ShowMatches();
+        }
+
+        private void buttonAddTeam_Click(object sender, EventArgs e)
+        {
+            using var form = new FormTeamAdd();
+
+            if (form.ShowDialog() == DialogResult.OK)
+            {
+                form.NewTeam.Id = _teams.Select(t => t.Id).DefaultIfEmpty(0).Max() + 1;
+                _teams.Add(form.NewTeam);
+                ShowTeams();
+            }
+        }
+
+        private void buttonAddParticipant_Click(object sender, EventArgs e)
+        {
+            using var form = new FormParticipantAdd(_teams);
+
+            if (form.ShowDialog() == DialogResult.OK)
+            {
+                form.NewParticipant.Id = _participants.Select(p => p.Id).DefaultIfEmpty(0).Max() + 1;
+                _participants.Add(form.NewParticipant);
+                ShowParticipants();
+            }
+        }
+
+        private void buttonAddReferee_Click(object sender, EventArgs e)
+        {
+            using var form = new FormRefereeAdd();
+
+            if (form.ShowDialog() == DialogResult.OK)
+            {
+                form.NewReferee.Id = _referees.Select(r => r.Id).DefaultIfEmpty(0).Max() + 1;
+                _referees.Add(form.NewReferee);
+                ShowReferees();
+            }
+        }
+
+        private void buttonAddMatch_Click(object sender, EventArgs e)
+        {
+            using var form = new FormMatchAdd(_stages, _teams, _referees);
+
+            if (form.ShowDialog() == DialogResult.OK)
+            {
+                form.NewMatch.Id = _matches.Select(m => m.Id).DefaultIfEmpty(0).Max() + 1;
+                _matches.Add(form.NewMatch);
+                ShowMatches();
+            }
         }
     }
 }
