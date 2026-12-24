@@ -55,7 +55,7 @@
             panelSearchParticipants = new Panel();
             textBoxSearchParticipant = new TextBox();
             label2 = new Label();
-            dataGridViewParticipant = new DataGridView();
+            dataGridViewParticipants = new DataGridView();
             panelButtonsParticipants = new Panel();
             buttonSaveParticipant = new Button();
             buttonDeleteParticipant = new Button();
@@ -81,7 +81,7 @@
             panel2.SuspendLayout();
             tabPageParticipants.SuspendLayout();
             panelSearchParticipants.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridViewParticipant).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewParticipants).BeginInit();
             panelButtonsParticipants.SuspendLayout();
             tabPageTeams.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewTeams).BeginInit();
@@ -165,6 +165,7 @@
             buttonDeleteMatch.TabIndex = 1;
             buttonDeleteMatch.Text = "Удалить";
             buttonDeleteMatch.UseVisualStyleBackColor = true;
+            buttonDeleteMatch.Click += buttonDeleteMatch_Click;
             // 
             // buttonAddMatch
             // 
@@ -298,6 +299,7 @@
             buttonDeleteReferee.TabIndex = 1;
             buttonDeleteReferee.Text = "Удалить";
             buttonDeleteReferee.UseVisualStyleBackColor = true;
+            buttonDeleteReferee.Click += buttonDeleteReferee_Click;
             // 
             // buttonAddReferee
             // 
@@ -312,7 +314,7 @@
             // tabPageParticipants
             // 
             tabPageParticipants.Controls.Add(panelSearchParticipants);
-            tabPageParticipants.Controls.Add(dataGridViewParticipant);
+            tabPageParticipants.Controls.Add(dataGridViewParticipants);
             tabPageParticipants.Controls.Add(panelButtonsParticipants);
             tabPageParticipants.Location = new Point(4, 24);
             tabPageParticipants.Name = "tabPageParticipants";
@@ -349,19 +351,19 @@
             label2.TabIndex = 0;
             label2.Text = "Поиск:";
             // 
-            // dataGridViewParticipant
+            // dataGridViewParticipants
             // 
-            dataGridViewParticipant.AllowUserToAddRows = false;
-            dataGridViewParticipant.AllowUserToDeleteRows = false;
-            dataGridViewParticipant.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridViewParticipant.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewParticipant.Dock = DockStyle.Fill;
-            dataGridViewParticipant.Location = new Point(3, 3);
-            dataGridViewParticipant.MultiSelect = false;
-            dataGridViewParticipant.Name = "dataGridViewParticipant";
-            dataGridViewParticipant.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridViewParticipant.Size = new Size(575, 242);
-            dataGridViewParticipant.TabIndex = 5;
+            dataGridViewParticipants.AllowUserToAddRows = false;
+            dataGridViewParticipants.AllowUserToDeleteRows = false;
+            dataGridViewParticipants.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridViewParticipants.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewParticipants.Dock = DockStyle.Fill;
+            dataGridViewParticipants.Location = new Point(3, 3);
+            dataGridViewParticipants.MultiSelect = false;
+            dataGridViewParticipants.Name = "dataGridViewParticipants";
+            dataGridViewParticipants.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridViewParticipants.Size = new Size(575, 242);
+            dataGridViewParticipants.TabIndex = 5;
             // 
             // panelButtonsParticipants
             // 
@@ -391,6 +393,7 @@
             buttonDeleteParticipant.TabIndex = 1;
             buttonDeleteParticipant.Text = "Удалить";
             buttonDeleteParticipant.UseVisualStyleBackColor = true;
+            buttonDeleteParticipant.Click += buttonDeleteParticipant_Click;
             // 
             // buttonAddParticipant
             // 
@@ -457,6 +460,7 @@
             buttonDeleteTeam.TabIndex = 1;
             buttonDeleteTeam.Text = "Удалить";
             buttonDeleteTeam.UseVisualStyleBackColor = true;
+            buttonDeleteTeam.Click += buttonDeleteTeam_Click;
             // 
             // buttonAddTeam
             // 
@@ -534,7 +538,7 @@
             tabPageParticipants.ResumeLayout(false);
             panelSearchParticipants.ResumeLayout(false);
             panelSearchParticipants.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridViewParticipant).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewParticipants).EndInit();
             panelButtonsParticipants.ResumeLayout(false);
             tabPageTeams.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridViewTeams).EndInit();
@@ -575,7 +579,7 @@
         private Panel panelSearchParticipants;
         private TextBox textBoxSearchParticipant;
         private Label label2;
-        private DataGridView dataGridViewParticipant;
+        private DataGridView dataGridViewParticipants;
         private Panel panelButtonsParticipants;
         private Button buttonSaveParticipant;
         private Button buttonDeleteParticipant;

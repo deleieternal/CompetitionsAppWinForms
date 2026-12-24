@@ -183,7 +183,6 @@
         private TextBox textBoxName;
         private TextBox textBoxCity;
         private TextBox textBoxCoach;
-        private TextBox textBox4;
         private TextBox textBoxPhone;
         private NumericUpDown numericUpDownYear;
     }

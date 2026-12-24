@@ -95,18 +95,18 @@ namespace CompetitionsAppWinForms
         {
             string text = textBoxSearchParticipant.Text.Trim();
 
-            dataGridViewParticipant.DataSource = _participants
+            dataGridViewParticipants.DataSource = _participants
                 .Where(p => (p.Last_name ?? "").Contains(text, StringComparison.CurrentCultureIgnoreCase))
                 .ToList();
 
-            HideColumn(dataGridViewParticipant, "Team");
-            dataGridViewParticipant.Columns["Id"].ReadOnly = true;
-            dataGridViewParticipant.Columns["Id"].HeaderText = "Код";
-            dataGridViewParticipant.Columns["Team_id"].HeaderText = "Код команды";
-            dataGridViewParticipant.Columns["Last_name"].HeaderText = "Фамилия";
-            dataGridViewParticipant.Columns["First_name"].HeaderText = "Имя";
-            dataGridViewParticipant.Columns["Middle_name"].HeaderText = "Отчество";
-            dataGridViewParticipant.Columns["Birth_date"].HeaderText = "Дата рождения";
+            HideColumn(dataGridViewParticipants, "Team");
+            dataGridViewParticipants.Columns["Id"].ReadOnly = true;
+            dataGridViewParticipants.Columns["Id"].HeaderText = "Код";
+            dataGridViewParticipants.Columns["Team_id"].HeaderText = "Код команды";
+            dataGridViewParticipants.Columns["Last_name"].HeaderText = "Фамилия";
+            dataGridViewParticipants.Columns["First_name"].HeaderText = "Имя";
+            dataGridViewParticipants.Columns["Middle_name"].HeaderText = "Отчество";
+            dataGridViewParticipants.Columns["Birth_date"].HeaderText = "Дата рождения";
         }
 
         private void ShowReferees()
@@ -221,5 +221,63 @@ namespace CompetitionsAppWinForms
                 ShowMatches();
             }
         }
+
+        private bool Confirm(string text)
+        {
+            return MessageBox.Show(text, "Подтверждение",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
+        }
+
+        private void buttonDeleteTeam_Click(object sender, EventArgs e)
+        {
+            if (dataGridViewTeams.CurrentRow?.DataBoundItem is Team team
+        && Confirm($"Удалить команду «{team.Team_name}»?"))
+            {
+                _teams.Remove(team);
+                ShowTeams();
+            }
+        }
+
+        private void buttonDeleteParticipant_Click(object sender, EventArgs e)
+        {
+            if (dataGridViewParticipants.CurrentRow?.DataBoundItem is Participant p
+        && Confirm($"Удалить участника «{p.Last_name} {p.First_name}»?"))
+            {
+                _participants.Remove(p);
+                ShowParticipants();
+            }
+        }
+
+        private void buttonDeleteReferee_Click(object sender, EventArgs e)
+        {
+            if (dataGridViewReferees.CurrentRow?.DataBoundItem is Referee r
+        && Confirm($"Удалить судью «{r.Last_name}»?"))
+            {
+                _referees.Remove(r);
+                ShowReferees();
+            }
+        }
+
+        private void buttonDeleteMatch_Click(object sender, EventArgs e)
+        {
+            if (dataGridViewMatches.CurrentRow?.DataBoundItem is Match m
+        && Confirm($"Удалить встречу № {m.Id}?"))
+            {
+                _matches.Remove(m);
+                ShowMatches();
+            }
+        }
+
+        private void ShowSaveMessage()
+        {
+            MessageBox.Show("Изменения сохранены (демонстрация)", "Сохранение",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void buttonSaveTeam_Click(object sender, EventArgs e) { ShowSaveMessage(); }
+        private void buttonSaveParticipant_Click(object sender, EventArgs e) { ShowSaveMessage(); }
+        private void buttonSaveReferee_Click(object sender, EventArgs e) { ShowSaveMessage(); }
+        private void buttonSaveStage_Click(object sender, EventArgs e) { ShowSaveMessage(); }
+        private void buttonSaveMatch_Click(object sender, EventArgs e) { ShowSaveMessage(); }
     }
 }
