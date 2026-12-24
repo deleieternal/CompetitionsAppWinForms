@@ -109,8 +109,9 @@
             // menuItemExit
             // 
             menuItemExit.Name = "menuItemExit";
-            menuItemExit.Size = new Size(108, 22);
+            menuItemExit.Size = new Size(180, 22);
             menuItemExit.Text = "Выход";
+            menuItemExit.Click += menuItemExit_Click;
             // 
             // menuItemHelp
             // 
@@ -122,8 +123,9 @@
             // menuItemAbout
             // 
             menuItemAbout.Name = "menuItemAbout";
-            menuItemAbout.Size = new Size(149, 22);
+            menuItemAbout.Size = new Size(180, 22);
             menuItemAbout.Text = "О программе";
+            menuItemAbout.Click += menuItemAbout_Click;
             // 
             // tabPageMatches
             // 

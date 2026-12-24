@@ -279,5 +279,16 @@ namespace CompetitionsAppWinForms
         private void buttonSaveReferee_Click(object sender, EventArgs e) { ShowSaveMessage(); }
         private void buttonSaveStage_Click(object sender, EventArgs e) { ShowSaveMessage(); }
         private void buttonSaveMatch_Click(object sender, EventArgs e) { ShowSaveMessage(); }
+
+        private void menuItemExit_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+
+        private void menuItemAbout_Click(object sender, EventArgs e)
+        {
+            using var form = new FormAboutProgramm();
+            form.ShowDialog();
+        }
     }
 }
